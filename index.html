@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>AINA — Open hand. Firm line.</title>
+  <meta name="description" content="Asians Invite No Aggression: friendship without intimidation and one standard for every victim.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23edf1f3'/%3E%3Cpath d='M32 10v36M18 46h28' stroke='%23c4311c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&family=Unbounded:wght@500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#edf1f3; --surface:#f8fafb; --fg:#11181c; --muted:#52616b;
+      --rule:#c7d1d7; --open:#2a6786; --open-soft:#d5e5ee;
+      --firm:#c4311c; --firm-soft:#f6dad4;
+      --display:"Unbounded","Public Sans",system-ui,sans-serif;
+      --body:"Public Sans",system-ui,sans-serif;
+      --mono:"IBM Plex Mono",ui-monospace,sans-serif;
+    }
+    @media(prefers-color-scheme:dark){:root{--bg:#0e1417;--surface:#151d21;--fg:#e8eef1;--muted:#9aa9b2;--rule:#27343b;--open:#86b6d0;--open-soft:#17303d;--firm:#f26b52;--firm-soft:#3a1f1a;color-scheme:dark}}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+    a{color:inherit} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--open);outline-offset:3px}
+    h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0}.wrap{max-width:1152px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+    .label{font:12px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding-block:18px;border-bottom:1px solid var(--rule)}
+    .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:700 18px var(--display)}
+    .brand svg{width:27px;height:32px}.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem}.top nav a{font:13px var(--mono);text-transform:uppercase;text-decoration:none;color:var(--muted)}
+    .hero{display:grid;gap:2.2rem;padding-block:clamp(35px,6vw,72px);align-items:end}
+    .hero-mark{width:70px;height:84px;margin-bottom:22px}
+    h1{font:700 clamp(38px,8vw,90px)/1.03 var(--display);letter-spacing:-.02em;margin-top:.7rem}
+    h1 span{display:block}.open{color:var(--open)}.firm{color:var(--firm)}
+    .lead{max-width:580px;font-size:clamp(18px,2.2vw,22px);line-height:1.5;margin-top:24px}
+    .seal{display:flex;flex-direction:column;gap:.8rem}.cjk{font:700 clamp(34px,6vw,58px)/1.1 "Noto Serif TC",serif;letter-spacing:.12em;color:var(--firm)}
+    @media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) auto}.seal{text-align:right}.seal .cjk{writing-mode:vertical-rl}}
+    .pair{display:grid;gap:16px;padding-bottom:clamp(40px,6vw,64px)}.pair>div{padding:24px 26px;border-radius:4px}.pair .o{background:var(--open-soft)}.pair .f{background:var(--firm-soft)}
+    .pair h2{font:500 21px var(--display);margin-bottom:10px}.pair .o h2{color:var(--open)}.pair .f h2{color:var(--firm)}
+    @media(min-width:760px){.pair{grid-template-columns:1fr 1fr}}
+    .sec{border-top:1px solid var(--rule);padding-block:clamp(42px,6vw,72px)}
+    .sec-grid{display:grid;gap:24px}@media(min-width:860px){.sec-grid{grid-template-columns:176px minmax(0,1fr);gap:48px}}
+    .title{font:500 clamp(25px,3.8vw,37px)/1.15 var(--display);margin-top:8px}.intro{max-width:640px;color:var(--muted);margin-top:16px}
+    .swap{display:grid;gap:26px;margin-top:30px}.controls{display:grid;gap:20px}@media(min-width:720px){.controls{grid-template-columns:1fr 1.5fr;gap:40px}}
+    fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:9px;font:12px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .opts{display:flex;flex-wrap:wrap;gap:6px}.opt{position:relative}.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .opt label{display:block;padding:8px 15px;border:1px solid var(--rule);border-radius:4px;font-size:15px;background:var(--surface)}
+    .opt input:checked+label{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    #scenario{font-size:clamp(18px,2.5vw,25px);line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:21px 22px}
+    #scenario strong{color:var(--firm)}.verdict{border-top:1px solid var(--rule)}.verdict>div{display:flex;justify-content:space-between;gap:10px;padding-block:14px;border-bottom:1px solid var(--rule)}
+    .pill{min-width:54px;text-align:center;padding:3px 11px;border-radius:3px;font:13px var(--mono);text-transform:uppercase}.yes{background:var(--open-soft);color:var(--open)}.no{background:var(--firm-soft);color:var(--firm)}
+    .tally{font:13px var(--mono);color:var(--muted)}.asks{margin-top:29px;border-top:1px solid var(--rule)}.asks>div{display:grid;gap:6px;padding-block:18px;border-bottom:1px solid var(--rule)}
+    .asks dt{font:500 16px var(--display)}.asks dd{color:var(--muted);max-width:670px}@media(min-width:720px){.asks>div{grid-template-columns:208px 1fr;gap:32px}}
+    .own{margin-top:42px}.own h3,.faq h3{font:500 18px var(--display);margin-bottom:14px}.own ul{list-style:none;padding:0;display:grid;gap:9px}.own li{padding-left:24px;position:relative}.own li:before{content:"";position:absolute;left:0;top:.8em;width:14px;height:2px;background:var(--firm)}.own p{margin-top:16px;font-weight:600}
+    .planks{list-style:none;padding:0;margin-top:29px;counter-reset:plank;border-top:1px solid var(--rule)}.planks>li{counter-increment:plank;display:grid;grid-template-columns:42px 1fr;gap:8px 16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+    .planks>li:before{content:counter(plank,decimal-leading-zero);font:14px var(--mono);color:var(--firm)}.planks h3{font:500 17px/1.3 var(--display)}.planks p,.planks ul{color:var(--muted);max-width:670px;margin-top:5px}.planks ul{padding-left:18px}
+    .faq{margin-top:48px}.faq .intro{margin:8px 0 16px}details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
+    summary{display:flex;justify-content:space-between;gap:16px;padding-block:15px;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-family:var(--mono);color:var(--muted)}details[open] summary:after{content:"−"}details p{color:var(--muted);max-width:670px;padding-bottom:18px}
+    .lines{list-style:none;padding:0;margin-top:29px;border-top:1px solid var(--rule)}.lines li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-block:15px;border-bottom:1px solid var(--rule)}
+    .lines .t{font:500 clamp(16px,2.2vw,18px) var(--display)}.copy{font:12px var(--mono);text-transform:uppercase;min-width:93px;padding:8px 13px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--fg);cursor:pointer}.copy:hover{background:var(--fg);color:var(--bg)}
+    .foot{border-top:1px solid var(--rule);padding-block:32px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}.foot p{color:var(--muted);font-size:15px;max-width:480px}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 80 96"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 46V16M34 46V8M46 46V12M58 46V22M14 46V56C14 70 24 78 40 78C56 78 66 70 66 56V46M14 50L5 36"/></g><path d="M4 90H76" fill="none" stroke="var(--firm)" stroke-width="6" stroke-linecap="round"/></symbol></svg>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top" aria-label="AINA, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span>AINA</span></a>
+      <nav aria-label="Sections"><a href="#swap">Swap Test</a><a href="#standard">Standard</a><a href="#courts">Courts</a><a href="#share">Share</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div><svg class="hero-mark" aria-hidden="true"><use href="#mark"/></svg><p class="label">Asians Invite No Aggression</p><h1><span class="open">Open hand.</span><span class="firm">Firm line.</span></h1><p class="lead">Friendship without intimidation. Pride without superiority. Respect without double standards. One standard for every victim, at every age, in every court.</p></div>
+        <div class="seal" aria-label="Natural law, public justice"><span class="cjk" lang="zh-Hant">天理公義</span><span class="label">Natural law. Public justice.</span></div>
+      </section>
+      <section class="pair" aria-label="What AINA means">
+        <div class="o"><h2>Open hand</h2><p>Everyone who approaches in good faith is welcome. We support the fight against anti-Black discrimination and expect the same seriousness for anti-Asian discrimination. Compassion does not run out when it is shared.</p></div>
+        <div class="f"><h2>Firm line</h2><p>We will not normalize aggression, harassment or racial humiliation aimed at Asians. We do not ask permission to defend our families, and we do not apologize for describing what happened to us.</p></div>
+      </section>
+      <section class="sec" id="swap">
+        <div class="sec-grid"><p class="label">Exhibit A</p><div><h2 class="title">The Swap Test</h2><p class="intro">Pick a scene, then change who it happens to. The facts stay the same, so the right response should too.</p>
+          <div class="swap">
+            <div class="controls">
+              <fieldset><legend>Scene</legend><div class="opts"><span class="opt"><input type="radio" name="scene" id="s-work" value="work" checked><label for="s-work">Workplace</label></span><span class="opt"><input type="radio" name="scene" id="s-school" value="school"><label for="s-school">School</label></span><span class="opt"><input type="radio" name="scene" id="s-bus" value="bus"><label for="s-bus">Public transit</label></span></div></fieldset>
+              <fieldset><legend>Who it happens to</legend><div class="opts"><span class="opt"><input type="radio" name="who" id="w-asian" value="asian" checked><label for="w-asian">Asian</label></span><span class="opt"><input type="radio" name="who" id="w-black" value="black"><label for="w-black">Black</label></span><span class="opt"><input type="radio" name="who" id="w-hispanic" value="hispanic"><label for="w-hispanic">Hispanic</label></span><span class="opt"><input type="radio" name="who" id="w-white" value="white"><label for="w-white">White</label></span></div></fieldset>
+            </div>
+            <blockquote id="scenario" aria-live="polite"><strong>An Asian</strong> new hire is mocked for their accent in a team meeting. Coworkers laugh. The new hire reports it to HR. The manager says it was only a joke and asks them to let it go.</blockquote>
+            <dl class="verdict"><div><dt>Should it be taken seriously?</dt><dd><span class="pill yes">Yes</span></dd></div><div><dt>Should the complaint be investigated fairly?</dt><dd><span class="pill yes">Yes</span></dd></div><div><dt>Should the answer depend on the victim's race?</dt><dd><span class="pill no">No</span></dd></div></dl>
+            <p class="tally">Swaps: <b id="swaps">0</b></p>
+          </div>
+        </div></div>
+      </section>
+      <section class="sec" id="standard">
+        <div class="sec-grid"><p class="label">The standard</p><div><h2 class="title">What we ask, and of whom</h2><p class="intro">Ordinary decency, applied the same way every time. None of it asks anyone to give up an identity or a political view.</p>
+          <dl class="asks"><div><dt>Everyone</dt><dd>Do not laugh when someone is mocked for their looks, accent, name or food. Do not call humiliation comedy. Listen before calling it a misunderstanding.</dd></div><div><dt>Bystanders</dt><dd>Do not look away when someone is being humiliated or threatened. One person speaking up changes what the next person does.</dd></div><div><dt>Public figures</dt><dd>Words carry weight when millions are listening. Silence also sends a message, especially from people whose audiences include Asians.</dd></div><div><dt>Schools, employers, platforms, police</dt><dd>Set clear standards. Make reporting easy. Investigate impartially. Protect people from retaliation. Apply consequences consistently, whoever is accused.</dd></div></dl>
+          <div class="own"><h3>Our own rules</h3><ul><li>We do not blame a race for what one person did, in any direction.</li><li>We do not support retaliation or collective punishment.</li><li>We do not say every allegation is proven or every conflict is about race.</li><li>We do not ask for an Asian exception.</li></ul><p>One standard. Evidence first. Due process for everyone.</p></div>
+        </div></div>
+      </section>
+      <section class="sec" id="courts">
+        <div class="sec-grid"><p class="label">Reform</p><div><h2 class="title">Eleven things courts should do</h2><p class="intro">A complaint that goes nowhere is paperwork. These reforms ask for the same seriousness, the same process and the same transparency for every victim and every accused person.</p>
+          <ol class="planks">
+            <li><div><h3>Equal enforcement</h3><p>The same offense gets the same seriousness whoever the victim is.</p></div></li>
+            <li><div><h3>Sentencing you can check</h3><p>Published guidelines and written reasons whenever a judge departs from them.</p></div></li>
+            <li><div><h3>Every hate-crime report logged</h3><p>Each complaint is recorded and reviewed, with the reason for any charging decision in writing.</p></div></li>
+            <li><div><h3>Speedy trials</h3><p>Firm timelines so victims and witnesses are not left waiting years.</p></div></li>
+            <li><div><h3>Protection from retaliation</h3><p>Complainants and witnesses are protected from threats and intimidation.</p></div></li>
+            <li><div><h3>Release decisions on the full record</h3><p>Judges consider prior violence and harassment and explain their decisions.</p></div></li>
+            <li><div><h3>Language access</h3><p>Interpreters, translated forms and a reporting path anyone can follow.</p></div></li>
+            <li><div><h3>Published case statistics</h3><p>Reports, charges, dismissals and outcomes, reported regularly and publicly.</p></div></li>
+            <li><div><h3>Independence</h3><p>Evidence and law decide. Fame and public pressure do not.</p></div></li>
+            <li><div><h3>Due process for the accused</h3><p>Presumption of innocence, a fair hearing and a proportionate penalty.</p></div></li>
+            <li><div><h3>Age is not an excuse</h3><p>Age can shape the response. It does not erase it.</p><ul><li>Young offenders face real accountability with follow-through.</li><li>Hate-motivated incidents are recorded in public counts.</li><li>Schools report and investigate. “Kids will be kids” closes nothing.</li><li>Impairment is assessed on evidence, not assumed from a birth date.</li></ul></div></li>
+          </ol>
+          <div class="faq"><h3>Questions we expect</h3><details><summary>Do fixed sentencing rules just lead to harsher outcomes?</summary><p>We ask for consistency and written reasons, not mandatory minimums.</p></details><details><summary>Does stricter release policy put people at risk?</summary><p>Public safety and pretrial liberty pull against each other. We ask that every decision rest on the full record, include reasons and remain open to review.</p></details><details><summary>Isn't hate-crime motive hard to prove?</summary><p>Yes. Prosecutors need discretion. We ask that they explain the decision to the victim and keep a public count.</p></details><details><summary>Don't young people deserve different treatment?</summary><p>Age matters when deciding what penalty fits. We are not asking to remove that judgment; we are asking that age never end the matter before it is looked at.</p></details></div>
+        </div></div>
+      </section>
+      <section class="sec" id="share">
+        <div class="sec-grid"><p class="label">Say it short</p><div><h2 class="title">Lines worth repeating</h2><p class="intro">Copy one and use it as a caption, a sign or a reply.</p>
+          <ul class="lines">
+            <li><span class="t" id="l1">AINA. Open hand. Firm line.</span><button class="copy" data-copy="l1">Copy</button></li>
+            <li><span class="t" id="l2">Same standard. Any age.</span><button class="copy" data-copy="l2">Copy</button></li>
+            <li><span class="t" id="l3">Age is not an excuse for harming Asians.</span><button class="copy" data-copy="l3">Copy</button></li>
+            <li><span class="t" id="l4">Respect isn't zero-sum.</span><button class="copy" data-copy="l4">Copy</button></li>
+            <li><span class="t" id="l5">Compassion isn't rationed.</span><button class="copy" data-copy="l5">Copy</button></li>
+            <li><span class="t" id="l6">Good vibes. Hard boundaries.</span><button class="copy" data-copy="l6">Copy</button></li>
+            <li><span class="t" id="l7">Friendly, not a pushover.</span><button class="copy" data-copy="l7">Copy</button></li>
+            <li><span class="t" id="l8">Would you shrug if the victim were someone else?</span><button class="copy" data-copy="l8">Copy</button></li>
+            <li><span class="t" id="l9">#SameStandard #OpenHandFirmLine</span><button class="copy" data-copy="l9">Copy</button></li>
+          </ul>
+        </div></div>
+      </section>
+    </main>
+    <footer class="foot"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>AINA</span></a><p>Asians Invite No Aggression. We invite friendship, ask for respect and reject aggression. Equal dignity for every human being.</p></footer>
+  </div>
+  <script>
+    const who={asian:"An Asian",black:"A Black",hispanic:"A Hispanic",white:"A white"};
+    const scene={work:" new hire is mocked for their accent in a team meeting. Coworkers laugh. The new hire reports it to HR. The manager says it was only a joke and asks them to let it go.",school:" student is teased every day about their name and their lunch. A parent complains. The school says kids will be kids and closes the file.",bus:" passenger is threatened and filmed on a commuter bus, and the family reports it to the police. Weeks later they still have no case number and nobody has called them back."};
+    const out=document.getElementById("scenario"), swapsEl=document.getElementById("swaps"); let swaps=0,last="asian";
+    function selected(name){return document.querySelector(`input[name="${name}"]:checked`)?.value}
+    function render(){const w=selected("who"),s=selected("scene");if(!w||!s)return;const b=document.createElement("strong");b.textContent=who[w];out.replaceChildren(b,document.createTextNode(scene[s]))}
+    document.querySelectorAll('input[name="who"]').forEach(i=>i.addEventListener("change",()=>{if(last!==i.value)swapsEl.textContent=++swaps;last=i.value;render()}));document.querySelectorAll('input[name="scene"]').forEach(i=>i.addEventListener("change",render));
+    document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{const text=document.getElementById(btn.dataset.copy).textContent.trim();try{await navigator.clipboard.writeText(text);btn.textContent="Copied"}catch{btn.textContent="Copy failed"}setTimeout(()=>btn.textContent="Copy",1600)}));
+  </script>
+</body>
+</html>
