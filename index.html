@@ -56,6 +56,20 @@
     summary{display:flex;justify-content:space-between;gap:16px;padding-block:15px;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-family:var(--mono);color:var(--muted)}details[open] summary:after{content:"−"}details p{color:var(--muted);max-width:670px;padding-bottom:18px}
     .lines{list-style:none;padding:0;margin-top:29px;border-top:1px solid var(--rule)}.lines li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-block:15px;border-bottom:1px solid var(--rule)}
     .lines .t{font:500 clamp(16px,2.2vw,18px) var(--display)}.copy{font:12px var(--mono);text-transform:uppercase;min-width:93px;padding:8px 13px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--fg);cursor:pointer}.copy:hover{background:var(--fg);color:var(--bg)}
+    .sign-grid{display:grid;gap:18px;margin-top:29px}.sign-grid.red{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+    .campaign-sign{position:relative;aspect-ratio:0.74;background:#b83a32;border:8px solid #c4311c;outline:1px solid #c4311c;outline-offset:-17px;box-shadow:0 10px 28px rgba(17,24,28,.08);overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:42px 34px 24px;color:#fff}
+    .campaign-sign:before{content:"";position:absolute;inset:0;opacity:.48;background:repeating-conic-gradient(from 0deg at 50% 93%,transparent 0deg 7deg,rgba(255,255,255,.11) 7deg 14deg);pointer-events:none}
+    .campaign-sign>*{position:relative}.campaign-sign .part{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:26px 0 12px}
+    .campaign-sign h3{font:700 clamp(38px,5vw,58px)/.9 var(--display);letter-spacing:-.035em;text-align:center;text-transform:uppercase;align-self:center}
+    .campaign-sign .sign-foot{background:#172a48;margin:18px -10px -8px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .sign-grid.justice{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+    .justice-sign{min-height:520px;background:#f4f1ea;border:1px solid var(--rule);padding:32px 28px 24px;display:flex;flex-direction:column;color:#10131a}
+    .justice-sign header{display:flex;justify-content:space-between;gap:12px;border-bottom:5px solid #1a1d22;padding-bottom:14px;font:700 14px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+    .justice-sign .kicker{margin-top:44px;color:#b72c28;font:700 14px var(--mono);letter-spacing:.11em;text-transform:uppercase}
+    .justice-sign h3{font:800 clamp(38px,5vw,58px)/.94 var(--display);letter-spacing:-.045em;margin-top:18px}
+    .justice-sign p{font-size:clamp(17px,2vw,21px);line-height:1.42;margin-top:30px}
+    .justice-sign footer{margin-top:auto;border-top:2px solid #1a1d22;padding-top:16px;font:700 11px var(--mono);word-spacing:10px}
+    @media(max-width:600px){.campaign-sign{min-height:380px;padding-inline:24px}.campaign-sign h3{font-size:42px}.justice-sign{min-height:500px}}
     .foot{border-top:1px solid var(--rule);padding-block:32px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}.foot p{color:var(--muted);font-size:15px;max-width:480px}
   </style>
 </head>
@@ -64,7 +78,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="#top" aria-label="AINA, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><span>AINA</span></a>
-      <nav aria-label="Sections"><a href="#power">Political Power</a><a href="#dignity">Shared Dignity</a><a href="#swap">Swap Test</a><a href="#standard">Standard</a><a href="#courts">Courts</a><a href="#share">Share</a></nav>
+      <nav aria-label="Sections"><a href="#power">Political Power</a><a href="#dignity">Shared Dignity</a><a href="#signs">Signs</a><a href="#swap">Swap Test</a><a href="#standard">Standard</a><a href="#courts">Courts</a><a href="#share">Share</a></nav>
     </header>
     <main id="top">
       <section class="hero">
@@ -146,6 +160,32 @@
             <li><div><h3>Age is not an excuse</h3><p>Age can shape the response. It does not erase it.</p><ul><li>Young offenders face real accountability with follow-through.</li><li>Hate-motivated incidents are recorded in public counts.</li><li>Schools report and investigate. “Kids will be kids” closes nothing.</li><li>Impairment is assessed on evidence, not assumed from a birth date.</li></ul></div></li>
           </ol>
           <div class="faq"><h3>Questions we expect</h3><details><summary>Do fixed sentencing rules just lead to harsher outcomes?</summary><p>We ask for consistency and written reasons, not mandatory minimums.</p></details><details><summary>Does stricter release policy put people at risk?</summary><p>Public safety and pretrial liberty pull against each other. We ask that every decision rest on the full record, include reasons and remain open to review.</p></details><details><summary>Isn't hate-crime motive hard to prove?</summary><p>Yes. Prosecutors need discretion. We ask that they explain the decision to the victim and keep a public count.</p></details><details><summary>Don't young people deserve different treatment?</summary><p>Age matters when deciding what penalty fits. We are not asking to remove that judgment; we are asking that age never end the matter before it is looked at.</p></details></div>
+        </div></div>
+      </section>
+      <section class="sec" id="signs">
+        <div class="sec-grid"><p class="label">Campaign signs</p><div>
+          <h2 class="title">Put the message where people can see it.</h2>
+          <p class="intro">Ten direct actions for homes, classrooms, events and community spaces.</p>
+          <div class="sign-grid red" aria-label="Allow No Harm To Asians signs">
+            <article class="campaign-sign"><div><p class="part">Part 01 of 10</p><h3>Allow no harm to Asians</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>01 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 02 of 10</p><h3>Respect Asians</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>02 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 03 of 10</p><h3>Protect Asians</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>03 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 04 of 10</p><h3>Hold offenders accountable</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>04 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 05 of 10</p><h3>Let Asians live in peace</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>05 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 06 of 10</p><h3>Speak up for Asians</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>06 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 07 of 10</p><h3>Report it every time</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>07 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 08 of 10</p><h3>Support victims</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>08 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 09 of 10</p><h3>Educate against hate</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>09 / 10</span></div></article>
+            <article class="campaign-sign"><div><p class="part">Part 10 of 10</p><h3>Stand together</h3></div><div class="sign-foot"><span>Allow no harm to Asians</span><span>10 / 10</span></div></article>
+          </div>
+          <h3 class="title" style="margin-top:48px">Justice signs</h3>
+          <div class="sign-grid justice" aria-label="Justice campaign signs">
+            <article class="justice-sign"><header><span>Allow No Harm To Asians</span><span>01 / 05</span></header><p class="kicker">Penalties matter</p><h3>Sentences must match the harm.</h3><p>When an attack on an Asian person causes death or serious injury, the punishment should reflect that harm in full. An offender's age should not lower the sentence.</p><footer>#AllowNoHarmToAsians #StopAsianHate #JusticeForJackyLiang</footer></article>
+            <article class="justice-sign"><header><span>Allow No Harm To Asians</span><span>02 / 05</span></header><p class="kicker">Hate has a cost</p><h3>Anti-Asian hate counts against the defendant.</h3><p>If an attack on Asians was driven by racial hatred, prosecutors and judges should name it in the charges and in sentencing. The hatred itself should carry a penalty.</p><footer>#AllowNoHarmToAsians #StopAsianHate #JusticeForJackyLiang</footer></article>
+            <article class="justice-sign"><header><span>Allow No Harm To Asians</span><span>03 / 05</span></header><p class="kicker">Age is not an escape</p><h3>Age does not erase accountability.</h3><p>For juvenile offenders who attack Asians, consequences should match the seriousness of the crime. Rehabilitation matters, but it should never excuse violence against Asian people.</p><footer>#AllowNoHarmToAsians #StopAsianHate #JusticeForJackyLiang</footer></article>
+            <article class="justice-sign"><header><span>Allow No Harm To Asians</span><span>04 / 05</span></header><p class="kicker">Protect Asians</p><h3>Stop violence before it escalates.</h3><p>Add patrols and cameras on transit and in the neighborhoods where Asians live, work, and travel. Intervene early when harassment starts, before it turns into a beating or a killing.</p><footer>#AllowNoHarmToAsians #StopAsianHate #JusticeForJackyLiang</footer></article>
+            <article class="justice-sign"><header><span>Allow No Harm To Asians</span><span>05 / 05</span></header><p class="kicker">Stand with the Liang family</p><h3>Keep the process open.</h3><p>Publish hearing dates and verdicts in every case involving violence against Asians. Protect the family's right to attend, be informed, and speak in court.</p><footer>#AllowNoHarmToAsians #StopAsianHate #JusticeForJackyLiang</footer></article>
+          </div>
         </div></div>
       </section>
       <section class="sec" id="share">
